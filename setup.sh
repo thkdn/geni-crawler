@@ -20,4 +20,4 @@ mkdir -p _state/logs
 PY=python3; [[ -x .venv/bin/python ]] && PY=.venv/bin/python
 "$PY" -c 'import core; print("engine core", core.CORE_VERSION)'
 echo "free space here: $(df -h --output=avail . | tail -1 | tr -d ' ')"
-echo "setup done. Next: python3 geni.py auth --pkce --client-id YOUR_APP_KEY (then ./preflight.sh)"
+echo "setup done. Next: python3 geni.py auth --pkce --client-id YOUR_APP_KEY --client-secret YOUR_APP_SECRET (then ./preflight.sh)"

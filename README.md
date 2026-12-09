@@ -49,7 +49,7 @@ cd geni-archiver
    ```text
    http://127.0.0.1:8765/callback
    ```
-4. Copy your **App Key** (`client_id`) — and **App Secret** (`client_secret`) if Geni issues one for your app.
+4. Copy both your **App Key** (`client_id`) and **App Secret** (`client_secret`).
 
 ### Step 3: Authenticate (`auth`)
 
@@ -58,14 +58,16 @@ Choose **Option A (recommended)** for long/unattended runs (auto-refreshes token
 #### Option A — Authorization Code + PKCE (auto-refreshing `oauth.json`)
 
 ```bash
-python3 geni.py auth --pkce --client-id YOUR_APP_KEY
+python3 geni.py auth --pkce \
+  --client-id YOUR_APP_KEY \
+  --client-secret YOUR_APP_SECRET
 ```
-*(If your app requires a client secret, also pass `--client-secret YOUR_APP_SECRET`.)*
+*(Pass both `--client-id` and `--client-secret` as issued by Geni so both the initial code exchange and automatic token refreshes authenticate cleanly; only omit `--client-secret` if your app has no App Secret.)*
 
 1. Open the printed authorization URL in your browser while logged into Geni and click **Allow**.
 2. Your browser will redirect to `http://127.0.0.1:8765/callback?code=...&state=...` — a "connection refused" page is expected (nothing is listening on port 8765).
 3. Copy the **entire URL** from your browser's address bar and paste it into the terminal prompt.
-4. Credentials are saved to `oauth.json` (`0600`, gitignored).
+4. Credentials (`client_id`, `client_secret`, `access_token`, `expires_at`, and the 90-day rotating `refresh_token`) are saved to `oauth.json` (`0600`, gitignored). During long runs, `geni.py` refreshes the access token automatically before expiry.
 
 > **Note on Geni's rotating refresh tokens:** Geni rotates refresh tokens on every refresh; reusing an old `oauth.json` revokes all tokens. Never run two machines concurrently with copies of the same `oauth.json`.
 

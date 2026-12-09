@@ -1,0 +1,2 @@
+# Extra Python packages this site needs (the engine itself needs none). One per line, e.g.
+# mutagen>=1.47

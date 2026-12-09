@@ -1,0 +1,15 @@
+# runtime state, credentials, and outputs never go into git
+_state/
+out/
+raw/
+_meta/
+recon/
+.venv/
+__pycache__/
+STOP
+*.part
+cookies*.txt
+token.txt
+oauth.json
+*.token
+.env
